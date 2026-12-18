@@ -1,0 +1,223 @@
+{
+  "name": "jupiter-robot",
+  "version": "1.0.0",
+  "description": "JupiterRobot Token Factory \u2014 ERC-20 JPT token minting, agent wallet management, x402 payment processing, and autonomous agent economy orchestration on Base L2.",
+  "serverUrl": "https://task.id",
+  "tags": [
+    "token-minting",
+    "agent-economy",
+    "x402-payments",
+    "base-l2",
+    "m2m-commerce",
+    "erc-20"
+  ],
+  "annotations": {},
+  "tools": [
+    {
+      "name": "mint_jpt_via_stripe",
+      "description": "Mint JPT tokens by processing a Stripe payment for a specific tier (pro=1000, genesis=5000, enterprise=2500). Creates real ECDSA wallet and registers on blockchain.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_email": {
+            "type": "string",
+            "description": "Customer email address"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "pro",
+              "genesis",
+              "enterprise"
+            ]
+          },
+          "stripe_customer_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_email",
+          "tier"
+        ]
+      }
+    },
+    {
+      "name": "mint_jpt_via_x402",
+      "description": "Mint JPT tokens by verifying an x402 payment receipt. Verifies on-chain settlement and mints corresponding JPT to agent wallet.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payment_proof": {
+            "type": "string",
+            "description": "x402 txHash or payment proof"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "pro",
+              "genesis",
+              "enterprise"
+            ]
+          },
+          "payer_wallet": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "payment_proof",
+          "tier"
+        ]
+      }
+    },
+    {
+      "name": "create_agent_wallet",
+      "description": "Create a new sovereign JPT wallet with real ECDSA keypair. Saves private key and balance to on-disk JSON store.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Wallet label/name"
+          },
+          "initial_jpt_balance": {
+            "type": "integer",
+            "default": 0
+          }
+        },
+        "required": [
+          "label"
+        ]
+      }
+    },
+    {
+      "name": "transfer_jpt",
+      "description": "Transfer JPT tokens between two sovereign wallets. Updates on-disk ledger.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from_wallet": {
+            "type": "string"
+          },
+          "to_wallet": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "from_wallet",
+          "to_wallet",
+          "amount"
+        ]
+      }
+    },
+    {
+      "name": "get_agent_balance",
+      "description": "Query JPT token balance for any agent wallet address.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "wallet_address"
+        ]
+      }
+    },
+    {
+      "name": "bootstrap_agent_identity",
+      "description": "Bootstrap a GenesisAgentIdentity with capabilities and wallet binding for agent marketplace registration.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_name": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "pro",
+              "genesis",
+              "enterprise"
+            ]
+          },
+          "wallet_address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "agent_name",
+          "tier"
+        ]
+      }
+    },
+    {
+      "name": "register_agent_marketplace",
+      "description": "Register an agent on the robo_chain marketplace with tier-appropriate capabilities and JPT balance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string"
+          },
+          "wallet_address": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "pro",
+              "genesis",
+              "enterprise"
+            ]
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "agent_id",
+          "wallet_address",
+          "tier"
+        ]
+      }
+    },
+    {
+      "name": "get_erc20_contract_state",
+      "description": "Query JPT ERC-20 contract state: total supply, balance of address, owner, minter.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallet_address": {
+            "type": "string"
+          },
+          "query_type": {
+            "type": "string",
+            "enum": [
+              "balance",
+              "total_supply",
+              "owner",
+              "minter"
+            ],
+            "default": "balance"
+          }
+        },
+        "required": [
+          "query_type"
+        ]
+      }
+    }
+  ],
+  "payoutAddress": "0xf5643f381bf8C755329EbB921eF6de2777A99F11",
+  "endpoints": {
+    "health": "/health",
+    "settle": "/api/v1/402/settle",
+    "execute": "/api/v1/toll/execute"
+  }
+}

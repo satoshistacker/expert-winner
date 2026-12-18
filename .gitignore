@@ -1,0 +1,88 @@
+# Python virtual environments
+.venv/
+.venv314/
+.venv_jupiter_robot/
+venv/
+env/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Node / Streamlit cache
+node_modules/
+.steam/
+
+# Compiled native libraries
+*.o
+*.so.*
+*.a
+Cargo.lock
+zig-out/
+zig-cache/
+
+# Large binary / data files
+*.db
+*.sqlite
+*.sqlite3
+*.exe
+*.bin
+*.zip
+*.tar.gz
+*.tar.xz
+*.7z
+*.rar
+*.dmg
+.iso
+
+# CAD files (large STEP/STL)
+cad/
+designs/
+fabrication_packages/
+build/
+!README.md
+
+# Generated output directories
+jupiter_outputs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+*.keystore
+client_secret_*.json
+
+# System prompts (3GB of templates)
+system prompts/
+
+# Large data directories
+robochain_mainnet.db
+
+# Logs and temp files
+*.log
+tmp/
+temp/
+.cache/
+oauth_credentials.json
+token.json
+credentials.json
+wallets/
+models/
+*.jrob
+*.pid
+sovereign_wallets.json
+service_account.json
